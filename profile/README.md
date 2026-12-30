@@ -77,7 +77,7 @@ flowchart LR
     C --- L[(Central local<br/>sem internet)]
   end
   subgraph Nuvem
-    N[Next.js 15 na VPS<br/>site, painel, consoles, API] --> S[(Supabase<br/>Postgres, login, arquivos)]
+    N[Next.js 15 na Vercel<br/>site, painel, consoles, API] --> S[(Supabase<br/>Postgres, login, arquivos)]
     N --> R[(Upstash Redis<br/>limites e tempo real)]
     N --> ST[Stripe<br/>assinaturas]
   end
@@ -101,6 +101,7 @@ flowchart LR
 ![Expo](https://img.shields.io/badge/Expo-000020?style=flat-square&logo=expo&logoColor=white)
 ![Espressif](https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white)
 ![Debian](https://img.shields.io/badge/Debian-A81D33?style=flat-square&logo=debian&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 ![n8n](https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white)
 
 ### Segurança e LGPD
@@ -118,59 +119,59 @@ flowchart LR
 
 Os repositórios de código são privados e recebem uma cópia automática do repositório principal a cada mudança
 (só arquivos versionados: nada de `.env` nem do que o `.gitignore` esconde). Cada um traz um README com as pastas e o
-guia da parte. Por isso os nomes abaixo não são links, menos o dos instaladores, que é público.
+guia da parte.
 
 #### Produto
 
 | Repositório | O que tem |
 |---|---|
-| tempero-pdv-sistema | PDV e gestão para restaurantes: site, painel, consoles, API, apps e firmware (espelho do repositório principal). |
-| tempero-pdv-site | Site público do Tempero PDV: home, planos, módulos, blog, ajuda, carreiras, SEO, llms.txt e tags com consentimento. |
-| tempero-pdv-api | API v2 do restaurante (21 endpoints com escopo por chave, limite por plano, OpenAPI e coleção do Postman), a v1 legada e a documentação para desenvolvedores. |
-| tempero-pdv-bot-telegram | @automesaflow_bot: 1.745 comandos (vendas, estoque, caixa, produção, equipe, por 16 períodos), login com TOTP, avisos e automações com o N8N. |
+| [tempero-pdv-sistema](https://github.com/Tempero-PDV/tempero-pdv-sistema) | PDV e gestão para restaurantes: site, painel, consoles, API, apps e firmware (espelho do repositório principal). |
+| [tempero-pdv-site](https://github.com/Tempero-PDV/tempero-pdv-site) | Site público do Tempero PDV: home, planos, módulos, blog, ajuda, carreiras, SEO, llms.txt e tags com consentimento. |
+| [tempero-pdv-api](https://github.com/Tempero-PDV/tempero-pdv-api) | API v2 do restaurante (21 endpoints com escopo por chave, limite por plano, OpenAPI e coleção do Postman), a v1 legada e a documentação para desenvolvedores. |
+| [tempero-pdv-bot-telegram](https://github.com/Tempero-PDV/tempero-pdv-bot-telegram) | @automesaflow_bot: 1.745 comandos (vendas, estoque, caixa, produção, equipe, por 16 períodos), login com TOTP, avisos e automações com o N8N. |
 
 #### Apps, equipamentos e sistema operacional
 
 | Repositório | O que tem |
 |---|---|
-| tempero-pdv-apps | Apps de garçom, balcão, caixa, cozinheiro e barman: Android (Expo), web/PWA para iPhone e desktop (Electron) com o agente de impressão. |
-| tempero-pdv-equipamentos | Impressoras e periféricos: firmware ESP32, agente de impressão, fila ESC/POS e a loja de equipamentos. |
-| tempero-pdv-os | Tempero OS: Debian 12 com o setup completo do PDV (quiosque, impressora, central local, firewall, marca), ISO de instalação automática e teste em máquina virtual a cada mudança. |
-| tempero-pdv-store | A loja de programas do Tempero OS: programas do Tempero, catálogo curado, Flathub, Debian e o Tempero IDE, com instalação pelo modo administrador. |
+| [tempero-pdv-apps](https://github.com/Tempero-PDV/tempero-pdv-apps) | Apps de garçom, balcão, caixa, cozinheiro e barman: Android (Expo), web/PWA para iPhone e desktop (Electron) com o agente de impressão. |
+| [tempero-pdv-equipamentos](https://github.com/Tempero-PDV/tempero-pdv-equipamentos) | Impressoras e periféricos: firmware ESP32, agente de impressão, fila ESC/POS e a loja de equipamentos. |
+| [tempero-pdv-os](https://github.com/Tempero-PDV/tempero-pdv-os) | Tempero OS: Debian 12 com o setup completo do PDV (quiosque, impressora, central local, firewall, marca), ISO de instalação automática e teste em máquina virtual a cada mudança. |
+| [tempero-pdv-store](https://github.com/Tempero-PDV/tempero-pdv-store) | A loja de programas do Tempero OS: programas do Tempero, catálogo curado, Flathub, Debian e o Tempero IDE, com instalação pelo modo administrador. |
 | [tempero-pdv-downloads](https://github.com/Tempero-PDV/tempero-pdv-downloads) | Instaladores públicos do Tempero PDV: desktop, Android, iPhone, placa ESP32, Tempero OS, Chat, Remoto, Suporte, Tarefas e Clientes (a versão mais nova de cada um). |
 
 #### Plataforma e consoles internos
 
 | Repositório | O que tem |
 |---|---|
-| tempero-pdv-suporte | Central de suporte e o app desktop Tempero Suporte para Windows, macOS, Linux e Arch: chamados, filas, plantão, avaliações e recuperação de senha. |
-| tempero-pdv-remoto | Tempero Remoto: o AnyDesk do Tempero. WebRTC com TURN próprio, controle de mouse e teclado e app desktop para Windows, macOS, Linux e Arch. |
-| tempero-pdv-chat | Tempero Chat no estilo WhatsApp: app Android, app web e app desktop, com grupos, departamentos, áudio, agendadas e IA. |
-| tempero-pdv-tarefas | Tempero Tarefas no padrão do Asana: projetos, quadro, cronograma, sprints, horas, metas e automações, com app desktop (Windows, macOS, Linux e Arch) e app Android. |
-| tempero-pdv-notas | Tempero Notas (notas.temperopdv.com.br), no estilo do Notion: páginas em blocos, bases com tabela, quadro, galeria, calendário e cronograma, modelos, comentários, histórico, publicação e grafo. |
-| tempero-pdv-clientes | Tempero Clientes (mondayclient.temperopdv.com.br): carteira de restaurantes, leads, propostas públicas, metas, implantação, renovações, saúde e automações, com app desktop para Windows, macOS, Linux e Arch. |
-| tempero-pdv-comercial | Console comercial (comercial.temperopdv.com.br): Meta Ads, página do Facebook, LinkedIn, blog, SEO avançado, palavras-chave e recrutamento. |
-| tempero-pdv-financeiro | Financeiro da plataforma (financeiro.temperopdv.com.br): receitas, assinaturas, faturas, contas, custos, fluxo de caixa, DRE, metas, saques e conciliação. |
-| tempero-pdv-seguranca | Console de segurança (seguranca.temperopdv.com.br): índice de segurança, ameaças ao vivo, defesa por IP, trilha selada, controles Zero Trust, LGPD/DPO e a documentação de segurança. |
-| tempero-pdv-cofre | Cofre das contas da plataforma no estilo Vaultwarden (cofre.temperopdv.com.br): segredos AES-256-GCM, Send cifrado, TOTP, auditoria e política. |
-| tempero-pdv-mail | Webmail das caixas @temperopdv.com.br no jeito do Gmail e os e-mails transacionais do sistema (Resend, Cloudflare Email Routing). |
-| tempero-pdv-bi | Tempero BI no estilo Power BI e a plataforma de dados: pipelines, camadas, linhagem, testes de qualidade e métricas. |
-| tempero-pdv-academia | Treinamentos (treinamentos.temperopdv.com.br): 113 cursos de fábrica, aulas narradas, prova, certificado, jornada com XP e o console de gestão. |
-| tempero-pdv-agentes | Agentes do Tempero: corrida entre modelos, retrato da empresa, ferramentas, propostas com aprovação e o escritório 3D. |
-| tempero-pdv-vila | Tempero Vila (vila.temperopdv.com.br): a vila dos agentes do Claude Code no computador, com tarefas, recompensas, cômodos, prédios, avatares, os repositórios da organização e integrações por API, webhooks e MCP. Cópia automática pelo GitHub Actions. |
+| [tempero-pdv-suporte](https://github.com/Tempero-PDV/tempero-pdv-suporte) | Central de suporte e o app desktop Tempero Suporte para Windows, macOS, Linux e Arch: chamados, filas, plantão, avaliações e recuperação de senha. |
+| [tempero-pdv-remoto](https://github.com/Tempero-PDV/tempero-pdv-remoto) | Tempero Remoto: o AnyDesk do Tempero. WebRTC com TURN próprio, controle de mouse e teclado e app desktop para Windows, macOS, Linux e Arch. |
+| [tempero-pdv-chat](https://github.com/Tempero-PDV/tempero-pdv-chat) | Tempero Chat no estilo WhatsApp: app Android, app web e app desktop, com grupos, departamentos, áudio, agendadas e IA. |
+| [tempero-pdv-tarefas](https://github.com/Tempero-PDV/tempero-pdv-tarefas) | Tempero Tarefas no padrão do Asana: projetos, quadro, cronograma, sprints, horas, metas e automações, com app desktop (Windows, macOS, Linux e Arch) e app Android. |
+| [tempero-pdv-notas](https://github.com/Tempero-PDV/tempero-pdv-notas) | Tempero Notas (notas.temperopdv.com.br), no estilo do Notion: páginas em blocos, bases com tabela, quadro, galeria, calendário e cronograma, modelos, comentários, histórico, publicação e grafo. |
+| [tempero-pdv-clientes](https://github.com/Tempero-PDV/tempero-pdv-clientes) | Tempero Clientes (mondayclient.temperopdv.com.br): carteira de restaurantes, leads, propostas públicas, metas, implantação, renovações, saúde e automações, com app desktop para Windows, macOS, Linux e Arch. |
+| [tempero-pdv-comercial](https://github.com/Tempero-PDV/tempero-pdv-comercial) | Console comercial (comercial.temperopdv.com.br): Meta Ads, página do Facebook, LinkedIn, blog, SEO avançado, palavras-chave e recrutamento. |
+| [tempero-pdv-financeiro](https://github.com/Tempero-PDV/tempero-pdv-financeiro) | Financeiro da plataforma (financeiro.temperopdv.com.br): receitas, assinaturas, faturas, contas, custos, fluxo de caixa, DRE, metas, saques e conciliação. |
+| [tempero-pdv-seguranca](https://github.com/Tempero-PDV/tempero-pdv-seguranca) | Console de segurança (seguranca.temperopdv.com.br): índice de segurança, ameaças ao vivo, defesa por IP, trilha selada, controles Zero Trust, LGPD/DPO e a documentação de segurança. |
+| [tempero-pdv-cofre](https://github.com/Tempero-PDV/tempero-pdv-cofre) | Cofre das contas da plataforma no estilo Vaultwarden (cofre.temperopdv.com.br): segredos AES-256-GCM, Send cifrado, TOTP, auditoria e política. |
+| [tempero-pdv-mail](https://github.com/Tempero-PDV/tempero-pdv-mail) | Webmail das caixas @temperopdv.com.br no jeito do Gmail e os e-mails transacionais do sistema (Resend, Cloudflare Email Routing). |
+| [tempero-pdv-bi](https://github.com/Tempero-PDV/tempero-pdv-bi) | Tempero BI no estilo Power BI e a plataforma de dados: pipelines, camadas, linhagem, testes de qualidade e métricas. |
+| [tempero-pdv-academia](https://github.com/Tempero-PDV/tempero-pdv-academia) | Treinamentos (treinamentos.temperopdv.com.br): 113 cursos de fábrica, aulas narradas, prova, certificado, jornada com XP e o console de gestão. |
+| [tempero-pdv-agentes](https://github.com/Tempero-PDV/tempero-pdv-agentes) | Agentes do Tempero: corrida entre modelos, retrato da empresa, ferramentas, propostas com aprovação e o escritório 3D. |
+| [tempero-pdv-vila](https://github.com/Tempero-PDV/tempero-pdv-vila) | Tempero Vila (vila.temperopdv.com.br): a vila dos agentes do Claude Code no computador, com tarefas, recompensas, cômodos, prédios, avatares, os repositórios da organização e integrações por API, webhooks e MCP. Cópia automática pelo GitHub Actions. |
 
 #### Documentação e ferramentas
 
 | Repositório | O que tem |
 |---|---|
-| tempero-pdv-docs | Apresentação comercial em LaTeX com as telas reais, documentação de segurança (PSI, DRP), fiscal, rotas e organização, e os PDFs prontos nas releases. |
-| tempero-pdv-skills | Skills do Claude Code da equipe: painel-senior (interfaces sem cara de IA para painéis, sites, SaaS e apps, com auditor e capturas). |
+| [tempero-pdv-docs](https://github.com/Tempero-PDV/tempero-pdv-docs) | Apresentação comercial em LaTeX com as telas reais, documentação de segurança (PSI, DRP), fiscal, rotas e organização, e os PDFs prontos nas releases. |
+| [tempero-pdv-skills](https://github.com/Tempero-PDV/tempero-pdv-skills) | Skills do Claude Code da equipe: painel-senior (interfaces sem cara de IA para painéis, sites, SaaS e apps, com auditor e capturas). |
 
 ### Como trabalhamos
 
 - **Spec antes do código** e entregas em lotes, cada um com testes de ponta a ponta num restaurante de teste isolado,
   que é apagado no fim.
-- **Acabamento** com a skill `painel-senior`: auditor de interface
+- **Acabamento** com a skill [`painel-senior`](https://github.com/Tempero-PDV/tempero-pdv-skills): auditor de interface
   e capturas em 375, 768 e 1440 px antes de cada entrega.
 - **Produção é real**: um restaurante opera com clientes, então nada de push forçado, dados reais intocados e
   conferência de que o código local, o GitHub e o deploy são o mesmo depois de cada publicação.
